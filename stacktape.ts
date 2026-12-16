@@ -1,20 +1,20 @@
-import { CustomDockerfilePackaging, WebService, defineConfig } from 'stacktape';
+import { DockerfilePackaging, WebService, defineConfig } from 'stacktape';
 
 export default defineConfig(() => {
   const webService = new WebService({
-    packaging: new CustomDockerfilePackaging({
-      buildContextPath: './'
+    packaging: new DockerfilePackaging({
+      buildContextPath: './',
     }),
     resources: {
       cpu: 0.25,
-      memory: 512
+      memory: 512,
     },
     cors: {
-      enabled: true
-    }
+      enabled: true,
+    },
   });
 
   return {
-    resources: { webService }
+    resources: { webService },
   };
 });
